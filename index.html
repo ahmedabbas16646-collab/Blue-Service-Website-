@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLUE - محاكي خدمة عملاء الإنترنت</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #061224;
+            --bg-card: #0c2240;
+            --primary-blue: #1e62d0;
+            --bright-cyan: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.35);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(30, 98, 208, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(56, 189, 248, 0.15) 0%, transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(6, 18, 36, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-svg {
+            width: 42px;
+            height: 42px;
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #ffffff 30%, var(--bright-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-right: 24px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--bright-cyan);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: var(--bright-cyan);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--bright-cyan);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 30px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-blue), #0284c7);
+            color: #fff;
+            padding: 14px 34px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(30, 98, 208, 0.45);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(56, 189, 248, 0.5);
+        }
+
+        /* Interactive Employee ID Card (Visa Style) */
+        .card-showcase {
+            perspective: 1000px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .id-card {
+            width: 100%;
+            max-width: 470px;
+            aspect-ratio: 1.586 / 1;
+            background: linear-gradient(135deg, #0a254d 0%, #154c9c 55%, #081c3a 100%);
+            border-radius: 18px;
+            padding: 22px 26px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(56, 189, 248, 0.25);
+            transition: transform 0.2s ease-out;
+            direction: ltr;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Circuit lines effect on card */
+        .id-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.25), transparent 50%),
+                linear-gradient(125deg, transparent 40%, rgba(255,255,255,0.08) 45%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 10px;
+            z-index: 2;
+        }
+
+        .card-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-brand h3 {
+            font-size: 1.15rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            color: #fff;
+        }
+
+        .card-brand span {
+            font-size: 0.65rem;
+            color: #cbd5e1;
+            letter-spacing: 1px;
+            display: block;
+        }
+
+        .membership-tag {
+            background: rgba(6, 18, 36, 0.65);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .card-middle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+            z-index: 2;
+        }
+
+        .chip-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .emv-chip {
+            width: 46px;
+            height: 36px;
+            background: linear-gradient(135deg, #e2d1a6 0%, #bfa36f 50%, #e6d8b5 100%);
+            border-radius: 6px;
+            border: 1px solid #8c7343;
+            position: relative;
+        }
+
+        .emv-chip::after {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(0, 0, 0, 0.25);
+            border-radius: 3px;
+        }
+
+        .photo-box {
+            width: 78px;
+            height: 92px;
+            background: rgba(15, 45, 90, 0.7);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.65rem;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            z-index: 2;
+        }
+
+        .card-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 68%;
+        }
+
+        .field-row {
+            font-size: 0.72rem;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .field-line {
+            flex: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            height: 12px;
+        }
+
+        .id-boxes {
+            display: flex;
+            gap: 2px;
+        }
+
+        .id-boxes span {
+            width: 11px;
+            height: 14px;
+            border: 1px dashed rgba(255, 255, 255, 0.6);
+            border-radius: 2px;
+        }
+
+        .official-badge {
+            text-align: right;
+        }
+
+        .official-badge strong {
+            display: block;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--bright-cyan);
+            line-height: 1;
+        }
+
+        .official-badge small {
+            background: rgba(255, 255, 255, 0.85);
+            color: #061224;
+            font-weight: 800;
+            font-size: 0.55rem;
+            padding: 2px 5px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-top: 3px;
+        }
+
+        .card-caption {
+            margin-top: 14px;
+            font-size: 0.9rem;
+            color: var(--bright-cyan);
+            font-weight: 600;
+        }
+
+        /* Section General */
+        section {
+            max-width: 1150px;
+            margin: 90px auto;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* About Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: rgba(12, 34, 64, 0.7);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            border-radius: 18px;
+            padding: 28px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--bright-cyan);
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(56, 189, 248, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+            color: var(--bright-cyan);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* Steps to Succeed */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 22px;
+            background: linear-gradient(90deg, rgba(12, 34, 64, 0.85), rgba(6, 18, 36, 0.9));
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 24px 28px;
+            border-radius: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .step-item:hover {
+            border-color: var(--bright-cyan);
+        }
+
+        .step-num {
+            min-width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--bright-cyan));
+            color: #061224;
+            font-weight: 900;
+            font-size: 1.3rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .step-content p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Platforms Footer Section */
+        footer {
+            background: #040c18;
+            border-top: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 60px 24px 40px;
+            margin-top: 100px;
+            text-align: center;
+        }
+
+        .platforms-box {
+            max-width: 800px;
+            margin: 0 auto 35px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .platform-card {
+            background: rgba(12, 34, 64, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 14px;
+            padding: 22px 18px;
+            direction: ltr;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--bright-cyan);
+        }
+
+        .platform-card span {
+            color: var(--bright-cyan);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Logo -->
+    <header>
+        <div class="logo-container">
+            <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="10" r="5" fill="#38bdf8"/>
+                <circle cx="32" cy="54" r="5" fill="#38bdf8"/>
+                <circle cx="10" cy="32" r="5" fill="#38bdf8"/>
+                <circle cx="54" cy="32" r="5" fill="#38bdf8"/>
+                <circle cx="17" cy="17" r="4" fill="#1e62d0"/>
+                <circle cx="47" cy="17" r="4" fill="#1e62d0"/>
+                <circle cx="17" cy="47" r="4" fill="#1e62d0"/>
+                <circle cx="47" cy="47" r="4" fill="#1e62d0"/>
+                <circle cx="32" cy="32" r="8" stroke="#38bdf8" stroke-width="3.5"/>
+                <line x1="32" y1="15" x2="32" y2="24" stroke="#38bdf8" stroke-width="2.5"/>
+                <line x1="32" y1="40" x2="32" y2="49" stroke="#38bdf8" stroke-width="2.5"/>
+                <line x1="15" y1="32" x2="24" y2="32" stroke="#38bdf8" stroke-width="2.5"/>
+                <line x1="40" y1="32" x2="49" y2="32" stroke="#38bdf8" stroke-width="2.5"/>
+                <line x1="20" y1="20" x2="26" y2="26" stroke="#1e62d0" stroke-width="2.5"/>
+                <line x1="44" y1="44" x2="38" y2="38" stroke="#1e62d0" stroke-width="2.5"/>
+                <line x1="44" y1="20" x2="38" y2="26" stroke="#1e62d0" stroke-width="2.5"/>
+                <line x1="20" y1="44" x2="26" y2="38" stroke="#1e62d0" stroke-width="2.5"/>
+            </svg>
+            <span class="logo-text">BLUE</span>
+        </div>
+        <nav>
+            <a href="#about">عن اللعبة</a>
+            <a href="#card">كارنيه الموظف</a>
+            <a href="#steps">خطوات النجاح</a>
+            <a href="#platforms">المنصات</a>
+        </nav>
+    </header>
+
+    <!-- Hero & Employee Card Showcase -->
+    <div class="hero">
+        <div>
+            <span class="badge">محاكاة واقعية لخدمة عملاء الإنترنت</span>
+            <h1>ابدأ مسيرتك المهنية في شركة <span>BLUE</span> للاتصالات</h1>
+            <p>
+                استلم كارنيه الموظف الخاص بك، واجلس خلف مكتب الدعم الفني. استقبل مكالمات العملاء، افحص سرعات الإنترنت، حل مشاكل الراوتر، وتدرج في المناصب لتصبح أفضل موظف في الشركة!
+            </p>
+            <a href="#steps" class="cta-btn">اكتشف أسرار النجاح في اللعبة</a>
+        </div>
+
+        <div class="card-showcase" id="card">
+            <div class="id-card" id="tiltCard">
+                <div class="card-top">
+                    <div class="card-brand">
+                        <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+                            <circle cx="32" cy="10" r="5" fill="#38bdf8"/>
+                            <circle cx="32" cy="54" r="5" fill="#38bdf8"/>
+                            <circle cx="10" cy="32" r="5" fill="#38bdf8"/>
+                            <circle cx="54" cy="32" r="5" fill="#38bdf8"/>
+                            <circle cx="32" cy="32" r="8" stroke="#38bdf8" stroke-width="4"/>
+                            <line x1="32" y1="15" x2="32" y2="24" stroke="#38bdf8" stroke-width="3"/>
+                            <line x1="32" y1="40" x2="32" y2="49" stroke="#38bdf8" stroke-width="3"/>
+                            <line x1="15" y1="32" x2="24" y2="32" stroke="#38bdf8" stroke-width="3"/>
+                            <line x1="40" y1="32" x2="49" y2="32" stroke="#38bdf8" stroke-width="3"/>
+                        </svg>
+                        <div>
+                            <h3>BLUE COMPANY</h3>
+                            <span>EMPLOYEE MEMBER CARD</span>
+                        </div>
+                    </div>
+                    <div class="membership-tag">كارنيه مشترك / MEMBERSHIP</div>
+                </div>
+
+                <div class="card-middle">
+                    <div class="chip-group">
+                        <div class="emv-chip"></div>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round">
+                            <path d="M8.5 14.5A5 5 0 0 1 8.5 9.5"/>
+                            <path d="M12 17A9 9 0 0 1 12 7"/>
+                            <path d="M15.5 19.5A13 13 0 0 1 15.5 4.5"/>
+                        </svg>
+                    </div>
+                    <div class="photo-box">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="rgba(255,255,255,0.45)">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+                        </svg>
+                        <span>صورة شخصية</span>
+                    </div>
+                </div>
+
+                <div class="card-bottom">
+                    <div class="card-fields">
+                        <div class="field-row">
+                            <span>الاسم / Name:</span>
+                            <div class="field-line"></div>
+                        </div>
+                        <div class="field-row">
+                            <span>الرقم القومي / ID:</span>
+                            <div class="id-boxes">
+                                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <span>كود الموظف / Code:</span>
+                            <div class="field-line"></div>
+                        </div>
+                    </div>
+                    <div class="official-badge">
+                        <strong>BLUE</strong>
+                        <small>OFFICIAL MEMBER</small>
+                    </div>
+                </div>
+            </div>
+            <p class="card-caption">بطاقة الهوية الرسمية الخاصة بك داخل اللعبة (مرر المؤشر للمعاينة)</p>
+        </div>
+    </div>
+
+    <!-- About the Game -->
+    <section id="about">
+        <div class="section-title">
+            <h2>عن لعبة BLUE</h2>
+            <p>تجربة تفاعلية تجمع بين سرعة البديهة، إدارة الأعطال التقنية، والتعامل مع مختلف شخصيات العملاء</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎧</div>
+                <h3>استقبال المكالمات الحية</h3>
+                <p>تواصل مع عشرات العملاء يومياً؛ منهم الغاضب بسبب انقطاع الباقة، ومنهم من يحتاج مساعدة بسيطة في ضبط إعدادات الواي فاي.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📡</div>
+                <h3>لوحة تحكم الشبكة</h3>
+                <p>استخدم أدوات الفحص المتطورة داخل نظام شركة BLUE لاكتشاف أعطال الكبائن، قياس قوة الإشارة، وإعادة تنشيط الخطوط.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3>ترقية الكارنيه والرتبة</h3>
+                <p>كلما زاد تقييم رضا العملاء لديك، ارتفع مستواك الوظيفي وحصلت على صلاحيات أوسع ومكافآت لتطوير مكتبك.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps to Succeed -->
+    <section id="steps">
+        <div class="section-title">
+            <h2>خطوات النجاح والتطور في اللعبة</h2>
+            <p>اتبع هذه الخطوات لتتصدر قائمة الموظفين المثاليين في شركة BLUE</p>
+        </div>
+
+        <div class="steps-container">
+            <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h3>التحقق من بيانات العميل بدقة</h3>
+                    <p>قبل إجراء أي تعديل على الباقة أو الخط، تأكد من مطابقة الاسم والرقم القومي وكود الاشتراك لتجنب المخالفات الإدارية.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h3>الهدوء وامتصاص غضب المتصل</h3>
+                    <p>اختر ردود الحوار المهذبة والاحترافية؛ الحفاظ على هدوء العميل يرفع مؤشر التقييم الإيجابي ويمنحك نقاط خبرة مضاعفة.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h3>التشخيص الصحيح للعطل</h3>
+                    <p>لا ترسل فريق صيانة ميداني لمشكلة يمكن حلها عبر تحديث الإشارة من النظام؛ توفير موارد الشركة يزيد من أرباحك.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h3>اقتراح الباقات المناسبة</h3>
+                    <p>عندما تلاحظ استهلاك العميل لباقته بسرعة، رشح له الباقة الأعلى المناسبة لاستخدامه لتحصل على عمولة مبيعات إضافية.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-num">5</div>
+                <div class="step-content">
+                    <h3>تطوير أدوات مكتبك</h3>
+                    <p>استثمر أرباحك في ترقية سرعة حاسوب العمل وسماعة الرأس لتتمكن من إنهاء المكالمات بسرعة أكبر وخدمة عدد أكبر من العملاء.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Release Dates -->
+    <footer id="platforms">
+        <div class="platforms-box">
+            <div class="platform-card">Android: <span>12/25</span></div>
+            <div class="platform-card">ios: <span>?</span></div>
+            <div class="platform-card">Windows: <span>1/1</span></div>
+        </div>
+        <p class="copyright">© 2026 BLUE Game - جميع الحقوق محفوظة لشركة BLUE للاتصالات والمحاكاة</p>
+    </footer>
+
+    <script>
+        // 3D Tilt effect for Employee ID Card
+        const card = document.getElementById('tiltCard');
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -8;
+            const rotateY = ((x - centerX) / centerX) * 8;
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+    </script>
+</body>
+</html>
